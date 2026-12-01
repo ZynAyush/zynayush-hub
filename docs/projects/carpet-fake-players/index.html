@@ -1,0 +1,63 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carpet Fake Players — ZynAyush</title><link rel="stylesheet" href="../../../assets/arena.css"></head><body><main><p class="section-kicker">DOCUMENTATION / PROJECT GUIDE</p><h1>Carpet Fake Players</h1><article><h1>Carpet Fake Players</h1>
+<p><strong>Type:</strong> server plugin <strong>Platforms:</strong> Paper and Purpur <strong>Minecraft targets:</strong> 26.1.x, 26.2 and 26.3 (use the matching build) <strong>Java:</strong> 25 <strong>Links:</strong> <a href="https://modrinth.com/plugin/playerbots" target="_blank" rel="noopener noreferrer">Modrinth</a> · <a href="https://github.com/ZynAyush/carpet-fake-players" target="_blank" rel="noopener noreferrer">Source code</a></p>
+<p>Carpet Fake Players adds server-side fake players that you can spawn and control with <code>/bot</code>. It is intended for server owners who need player-like entities for testing, server activities or administration. It is not a client mod: install the JAR that matches your Minecraft version on the Paper or Purpur server.</p>
+<h2>Feature guide</h2>
+<h3>1. Bot spawning and ownership</h3>
+<ul>
+<li>Spawn a fake player with a name you choose, or use the configured default name prefix.</li>
+<li>Players with the required permissions can own and manage their own bots.</li>
+<li>The default configuration sets a total live-bot limit for the server and a limit for each player. The current 26.3 defaults are 50 bots total and 3 per player. You can set the per-player limit from 1 to 5.</li>
+<li>Command permission and ownership are checked separately. Having command permission does not automatically let a player control someone else's bot.</li>
+<li>Operators and admins can manage bots and create administrator-managed original bots. They can grant or revoke access to original bots.</li>
+</ul>
+<h3>2. Player-like server physics</h3>
+<p>The plugin supports normal behavior by using server-side player and entity ticking, rather than treating every bot as a static display. You can configure gravity, collision, velocity, fall damage and knockback handling. You can also control collision behavior with the plugin's collision setting and scoreboard-team rule. Keep physics enabled for normal movement and interaction. Disable it only for bots that should be non-physical.</p>
+<h3>3. Combat and repeated actions</h3>
+<p><code>/bot attack</code> supports a one-time attack, continuous attacks, an interval mode measured in ticks and a stop action. Attack reach is configurable. The plugin also provides <code>/bot mine</code>, an administrator-only mining action with its own enable switch and block reach setting.</p>
+<h3>4. Item use and equipment</h3>
+<p><code>/bot use</code> triggers an interaction with the bot's held item. It supports single, continuous and interval modes, as well as a stop action. Configuration options control reach, whether a successful use swings the bot's hand, whether held block items and non-block items can be used, and whether mining can be used as a fallback when a right-click does not consume the target interaction.</p>
+<p>The plugin can sync the bot's visible hand and equipment for viewers. Hotbar and offhand selection are controlled separately. A bot can drop its selected item, a stack or its inventory.</p>
+<h3>5. Inventory, death and persistence</h3>
+<ul>
+<li>You can choose what happens to inventory and experience on death.</li>
+<li>The shipped 26.3 configuration keeps inventory and level on death and disables XP-orb drops by default.</li>
+<li>Persistent bots can be autosaved at regular intervals.</li>
+<li>Rejoin snapshots can be saved when a bot quits, is kicked or dies.</li>
+<li>Snapshots can persist across server restarts. An owner or operator can restore a saved bot with <code>/bot rejoin</code>.</li>
+<li>When this setting is enabled, a killed bot's inventory can be saved for a later spawn with the same name.</li>
+</ul>
+<p>Persistence settings are separate: spawn defaults, death behavior, kill behavior, autosave and rejoin snapshots each have their own settings. Review the generated configuration before changing them.</p>
+<h3>6. Skin and sneaking</h3>
+<p>Bots can use a player skin by name, and you can turn their sneaking on or off. Configuration can force the visible sneaking pose and keep it fixed until the owner turns it off.</p>
+<h3>7. Item pickup</h3>
+<p>Pickup can use the normal server-player physics path or the plugin's fallback bridge. The fallback settings control pickup radius, check interval, the maximum number of item entities processed per check, pickup-delay handling, item-owner restrictions and preferred hotbar placement. By default, normal pickup delays and ownership restrictions apply, so items are not collected instantly.</p>
+<h3>8. Messages and integrations</h3>
+<ul>
+<li>Join and leave messages can announce when fake players arrive or leave.</li>
+<li>Advancement announcements can use separate formatting and can be limited to advancements vanilla would normally announce.</li>
+<li>AuthMe compatibility can be configured.</li>
+<li>LuckPerms support can hide or override inherited group prefixes in bot display names and list names.</li>
+<li>Debug logging and separate spawn, kill and pickup log switches are available.</li>
+</ul>
+<h2>Commands</h2>
+<p>The main command is <code>/bot</code>.</p>
+<p>| Command | What it does | |---|---| | <code>/bot spawn [name]</code> | Spawn a bot. | | <code>/bot kill [name\|all]</code> | Remove a bot or all bots the sender is allowed to manage. | | <code>/bot kill_other &lt;name&gt;</code> | Administratively remove another player's bot, subject to permission. | | <code>/bot rejoin [name]</code> | Restore a saved bot snapshot. | | <code>/bot info [name]</code> | Show information about a bot. | | <code>/bot attack [name] [single\|continuously\|interval &lt;ticks&gt;\|stop]</code> | Start or stop attack actions. | | <code>/bot use [name] [single\|continuously\|interval &lt;ticks&gt;\|stop]</code> | Start or stop held-item use actions. | | <code>/bot hotbar &lt;name&gt; &lt;0-8&gt;</code> | Select a hotbar slot. | | <code>/bot offhand &lt;name&gt; &lt;0-35\|clear&gt;</code> | Set or clear the offhand slot. | | <code>/bot drop &lt;name&gt;</code> | Drop the selected item. | | <code>/bot dropstack &lt;name&gt; [item]</code> | Drop a stack. | | <code>/bot dropinv &lt;name&gt;</code> | Drop the inventory. | | <code>/bot sneak &lt;name&gt; &lt;on\|off&gt;</code> | Toggle sneaking. | | <code>/bot skin &lt;name&gt; &lt;player&gt;</code> | Apply a skin by player name. | | <code>/bot mine [name] [single\|continuously\|interval &lt;ticks&gt;\|stop]</code> | Run the administrator-only mining action. | | <code>/bot original spawn &lt;name&gt;</code> | Create an administrator-managed original bot. | | <code>/bot original grant &lt;player&gt;</code> | Grant original-bot management access. | | <code>/bot original revoke &lt;player&gt;</code> | Revoke original-bot management access. | | <code>/bot reload</code> | Reload configuration. |</p>
+<p>If a player has exactly one active bot, some control commands can leave out its name. If they have more than one bot, specify which one to control.</p>
+<h2>Permissions</h2>
+<p>| Permission | Purpose | |---|---| | <code>bot.*</code> | Parent permission that grants all declared bot permissions. | | <code>bot.admin</code> | Administrative controls. | | <code>bot.player</code> | Normal controls for a player's own bots. | | <code>bot.action</code> | Attack and use controls. | | <code>bot.use</code> | Normal bot commands for owned bots. | | <code>bot.rejoin</code> | Restore saved bots. | | <code>bot.kill-other</code> | Remove another player's bot. | | <code>bot.original</code> | Create and manage original bots. | | <code>bot.original.grant</code> | Grant or revoke original-bot access. | | <code>bot.reload</code> | Reload configuration. | | <code>bot.mine</code> | Use the admin-only mining action. |</p>
+<p>Check <code>plugin.yml</code> in the source folder for the defaults and permission inheritance in the exact build you use. Ownership checks still apply after permission checks.</p>
+<h2>Configuration reference</h2>
+<p>File: <code>plugins/Carpet Fake Players/config.yml</code>. The current 26.3 source includes these sections:</p>
+<p>| Section | What it controls | |---|---| | <code>enable</code>, <code>debug</code>, <code>logging</code> | Master switch, diagnostics, and spawn, kill and pickup logging. | | <code>limits</code> | Server-wide and per-player bot caps. | | <code>spawn</code> | Default name prefix, persistent-by-default behavior, game mode, invulnerability, collision, glowing, gravity, pickup and starting hotbar slot. | | <code>physics</code> | Whether normal server-player and entity physics runs. | | <code>attributes</code> | Maximum health, movement speed, attack speed and knockback resistance. | | <code>hunger</code> | Whether attacks and item use add normal player exhaustion. | | <code>pickup</code> | Vanilla physics or fallback, radius, check interval, item processing cap, pickup-delay and owner checks, and hotbar preference. | | <code>hand-sync</code> | Visible hand and equipment updates on pickup, hotbar change and item give. | | <code>drop</code> | Thrown-item velocity multiplier and pickup delay. | | <code>sneak</code> | Forced and fixed sneaking-pose behavior. | | <code>death</code>, <code>kill</code> | Inventory, level and XP behavior on death or removal. | | <code>mine</code>, <code>attack</code>, <code>use</code> | Enable switches and action reach. | | <code>knockback</code> | Whether vanilla Paper knockback is left intact. | | <code>autosave</code> | Periodic save interval. | | <code>join-message</code>, <code>leave-message</code>, <code>advancement-message</code> | Chat announcements and formatting. | | <code>owner-offline-timeout</code>, <code>owner-offline-warning</code> | Timeout for ordinary owned bots and the warning message. The current default timeout is 15 minutes. | | <code>authme</code> | AuthMe fake-player bridge behavior. | | <code>luckperms</code> | Bot prefix handling. | | <code>rejoin</code> | Snapshot capture, persistence across restarts and which removal events can be restored. | | <code>collision</code> | Player-style collision and collision team or rule. | | <code>messages</code> | Prefix and success, error and warning colors. |</p>
+<p>Most settings have comments in the shipped YAML. Some require a server restart, so do not assume that reloading applies settings that need a restart.</p>
+<h2>Installation and version matching</h2>
+<p>1. Stop the server and back up its files. 2. Download the plugin release for the server's exact Minecraft version. 3. Put the JAR in <code>plugins/</code>. 4. Start the server and review <code>plugins/Carpet Fake Players/config.yml</code>. 5. Give players only the permissions they need. 6. Test spawning, ownership and persistence on a staging server before using the plugin on a busy production server.</p>
+<p>Paper and Purpur are the listed server platforms. The repository does not claim standalone Spigot/Bukkit or Folia support. See the [installation guide](../guides/installation.md) and <a href="https://github.com/ZynAyush/carpet-fake-players/blob/main/README.md" target="_blank" rel="noopener noreferrer">source README</a>.</p>
+<h2>Build from source</h2>
+<p>Each Minecraft target has its own Gradle project: <code>Carpet-Fake-Players-26.1-source</code>, <code>Carpet-Fake-Players-26.2-source</code> and <code>Carpet-Fake-Players-26.3-source</code>. Build the matching directory with JDK 25:</p>
+<pre><code>
+./gradlew clean build
+</code></pre>
+<p>On Windows, use <code>gradlew.bat clean build</code>. The JAR is created in that version project's <code>build/libs/</code> directory.</p>
+<h2>Support</h2>
+<p>For a useful bug report, include the Minecraft version, Paper/Purpur build, Java version, plugin build, relevant plugins, full console stack trace and steps to reproduce the problem. <a href="https://github.com/ZynAyush/carpet-fake-players/issues" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a>.</p></article></main><script src="../../../assets/arena.js" defer></script></body></html>

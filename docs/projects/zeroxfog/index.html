@@ -1,0 +1,29 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZeroXFog — ZynAyush</title><link rel="stylesheet" href="../../../assets/arena.css"></head><body><main><p class="section-kicker">DOCUMENTATION / PROJECT GUIDE</p><h1>ZeroXFog</h1><article><h1>ZeroXFog</h1>
+<p><strong>Type:</strong> Minecraft Java resource pack <strong>Latest source-tracked release:</strong> 1.2, published 10 October 2026 <strong>Links:</strong> <a href="https://modrinth.com/resourcepack/zeroxfog" target="_blank" rel="noopener noreferrer">Modrinth</a> · <a href="https://github.com/ZynAyush/ZeroXFog" target="_blank" rel="noopener noreferrer">Source and release provenance</a></p>
+<p>ZeroXFog reduces or removes fog that obscures distant scenery and views of dimensions. The goal is clearer visuals while keeping Minecraft's familiar look.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Dimension fog changes:</strong> Removes distracting fog in the Nether and End.</li>
+<li><strong>Overworld and cave visibility:</strong> The project description and checked-in shader assets also target distance/dimensional fog behavior in the Overworld and caves.</li>
+<li><strong>Shader-level implementation:</strong> The release includes Minecraft core shader overrides and fog include files.</li>
+<li><strong>Sodium shader support:</strong> The release also includes Sodium shader include overrides, so fog adjustments apply to more than the vanilla shader path.</li>
+<li><strong>Compatibility overlays:</strong> Includes multiple overlays for different resource-pack formats/versions. Minecraft's resource-pack system selects the exact overlay.</li>
+<li><strong>Vanilla-oriented appearance:</strong> Changes fog behavior without redesigning blocks, items, or the overall art style.</li>
+</ul>
+<h2>What it does not do</h2>
+<p>ZeroXFog is a client-side visual resource pack. It does not change world generation, remove blocks, change server visibility rules, increase render distance by itself, or change server-side gameplay. Actual visibility still depends on client performance, render distance, shader/mod configuration and Minecraft version.</p>
+<h2>Installation</h2>
+<p>1. Download the current ZIP from <a href="https://modrinth.com/resourcepack/zeroxfog/versions" target="_blank" rel="noopener noreferrer">Modrinth</a>. 2. Open the Resource Packs menu in Minecraft Java Edition. 3. Choose <strong>Open Pack Folder</strong> and put the ZIP there without extracting it. 4. Go back to the game, enable ZeroXFog, and move it above packs that replace the same shader resources. 5. If you use Sodium, make sure the pack is enabled and test it with your shader and mod versions.</p>
+<p>Resource-pack priority matters: another pack with overlapping shader files placed above ZeroXFog can override some of its changes.</p>
+<h2>Compatibility and release notes</h2>
+<p>The source-tracked 1.2 release lists Java versions from 1.20–1.21.x, snapshots, and Minecraft 26.1–26.3. Modrinth's current Versions page is authoritative for the exact files available today. The repository stores the extracted pack under <code>pack/</code> and the original published ZIP under <code>releases/1.2/</code>.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Fog still appears:</strong> Check that the pack is enabled, check its order, and see if another pack overrides the same shader paths.</li>
+<li><strong>Sodium-specific fog remains:</strong> Make sure the installed release includes the Sodium compatibility files and that the pack is enabled after changing mod versions.</li>
+<li><strong>Pack is marked incompatible:</strong> Check the version-specific release on Modrinth. Do not force a pack built for a different format without testing it.</li>
+<li><strong>Unexpected shader behavior:</strong> Temporarily disable other shader/resource-pack overrides to check for conflicts.</li>
+</ul>
+<p>See <a href="https://github.com/ZynAyush/ZeroXFog/blob/main/README.md" target="_blank" rel="noopener noreferrer">source README</a> and <a href="https://github.com/ZynAyush/ZeroXFog/blob/main/docs/RELEASE_PROVENANCE.md" target="_blank" rel="noopener noreferrer">release provenance</a>.</p>
+<h2>License</h2>
+<p>The project is listed as All Rights Reserved on Modrinth. The repository includes an ARR notice; this is not an open-source reuse licence.</p></article></main><script src="../../../assets/arena.js" defer></script></body></html>
